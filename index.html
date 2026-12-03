@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quesos Express</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- INICIO DE SESIÓN -->
+    <section id="login" class="login">
+        <div class="login-card">
+            <h1>QUESOS EXPRESS</h1>
+            <p>Bienvenido a nuestro sistema de gestión</p>
+
+            <label>Usuario</label>
+            <input type="text" id="usuario" placeholder="Ingrese su usuario">
+
+            <label>Contraseña</label>
+            <input type="password" id="contrasena" placeholder="Ingrese su contraseña">
+
+            <button onclick="iniciarSesion()">INGRESAR</button>
+        </div>
+    </section>
+
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div id="aplicacion" class="oculto">
+
+        <header>
+            <h1>QUESOS EXPRESS</h1>
+            <p>Sistema de gestión comercial</p>
+            <button onclick="cerrarSesion()">Cerrar sesión</button>
+        </header>
+
+        <nav>
+            <button onclick="mostrarModulo('inicio')">Inicio</button>
+            <button onclick="mostrarModulo('ventas')">Ventas</button>
+            <button onclick="mostrarModulo('inventario')">Inventario</button>
+            <button onclick="mostrarModulo('informes')">Informes</button>
+        </nav>
+
+        <main>
+
+            <!-- INICIO -->
+            <section id="inicio" class="modulo">
+                <h2>Menú principal</h2>
+                <p>Bienvenido al sistema de gestión de Quesos Express.</p>
+
+                <div class="tarjetas">
+                    <article>
+                        <h3>VENTAS</h3>
+                        <p>Registra y consulta las ventas.</p>
+                        <button onclick="mostrarModulo('ventas')">Ingresar</button>
+                    </article>
+
+                    <article>
+                        <h3>INVENTARIO</h3>
+                        <p>Consulta los productos disponibles.</p>
+                        <button onclick="mostrarModulo('inventario')">Ingresar</button>
+                    </article>
+
+                    <article>
+                        <h3>INFORMES</h3>
+                        <p>Consulta los resultados comerciales.</p>
+                        <button onclick="mostrarModulo('informes')">Ingresar</button>
+                    </article>
+                </div>
+            </section>
+
+            <!-- VENTAS -->
+            <section id="ventas" class="modulo oculto">
+                <h2>Registro de ventas</h2>
+
+                <form id="formVenta">
+                    <label>Nombre del cliente</label>
+                    <input type="text" id="cliente" required>
+
+                    <label>Producto</label>
+                    <select id="producto">
+                        <option value="Queso campesino">Queso campesino - $18.000</option>
+                        <option value="Queso doble crema">Queso doble crema - $22.000</option>
+                        <option value="Queso costeño">Queso costeño - $20.000</option>
+                    </select>
+
+                    <label>Cantidad</label>
+                    <input type="number" id="cantidad" min="1" value="1" required>
+
+                    <p id="totalVenta">Total: $18.000</p>
+
+                    <button type="submit">GUARDAR VENTA</button>
+                </form>
+
+                <p id="mensajeVenta"></p>
+            </section>
+
+            <!-- INVENTARIO -->
+            <section id="inventario" class="modulo oculto">
+                <h2>Inventario de productos</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Unidades disponibles</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaInventario">
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- INFORMES -->
+            <section id="informes" class="modulo oculto">
+                <h2>Informes comerciales</h2>
+
+                <div class="tarjetas">
+                    <article>
+                        <h3>Ventas realizadas</h3>
+                        <p id="numeroVentas">0</p>
+                    </article>
+
+                    <article>
+                        <h3>Total de ingresos</h3>
+                        <p id="ingresos">$0</p>
+                    </article>
+
+                    <article>
+                        <h3>Productos vendidos</h3>
+                        <p id="productosVendidos">0</p>
+                    </article>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Quesos Express - Sistema de gestión comercial</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
